@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17365d">
+  <meta name="description" content="Technology articles, tutorials and learning resources from TechnologyTalents.">
+  <title>Techblogs | TechnologyTalents</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Techblogs home">
+        <img src="/icons/icon-192.png" alt="" width="42" height="42">
+        <span><strong>Techblogs</strong><small>TechnologyTalents</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/" aria-current="page">Articles</a>
+        <a href="/download.html">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="top">
+      <p class="eyebrow">TECHNOLOGY • LEARNING • INSIGHTS</p>
+      <h1>Explore technology. Keep learning.</h1>
+      <p class="hero-copy">Browse articles and learning resources published on TechnologyTalents.</p>
+      <label class="search-wrap">
+        <span class="sr-only">Search articles</span>
+        <input id="searchInput" type="search" placeholder="Search articles, topics or labels…" autocomplete="off">
+      </label>
+    </section>
+
+    <section class="archive-section" aria-labelledby="archiveHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE ARCHIVE</p>
+          <h2 id="archiveHeading">Latest articles</h2>
+        </div>
+        <span id="resultCount" class="result-count" aria-live="polite"></span>
+      </div>
+      <div id="categoryList" class="category-list" aria-label="Filter by category"></div>
+      <div id="statusMessage" class="status-message" role="status">Loading articles…</div>
+      <div id="postGrid" class="post-grid"></div>
+      <nav id="pagination" class="pagination" aria-label="Article pages"></nav>
+    </section>
+
+    <section class="pages-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MORE TO EXPLORE</p>
+          <h2>Pages</h2>
+        </div>
+      </div>
+      <div id="pagesList" class="pages-list"><span class="muted">Loading pages…</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Techblogs · TechnologyTalents</span>
+      <a href="/download.html">Install / download app</a>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

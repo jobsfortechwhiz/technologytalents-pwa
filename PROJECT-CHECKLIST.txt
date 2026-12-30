@@ -1,0 +1,14 @@
+BEFORE FIRST DEPLOYMENT
+[ ] Upload the extracted project contents to GitHub main.
+[ ] Import the GitHub repository into GitLab.
+[ ] Add CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CF_PAGES_PROJECT_NAME in GitLab CI/CD variables.
+[ ] Confirm Cloudflare Pages project name is technologytalents-pwa (or set the variable to your actual name).
+[ ] Add your signed APK as downloads/technologytalents.apk if you want the APK download link to work.
+[ ] Run the main-branch pipeline and check both sync_blogger_archive and deploy_cloudflare_pages.
+
+IMPORTANT
+- No GitHub Actions workflow is included.
+- The first archive sync is performed by GitLab CI.
+- The initial JSON archives are empty; no sample/fake posts are included.
+- The sync script retains archived entries if Blogger later stops returning them.
+- Never commit your signing keystore or passwords.

@@ -1,0 +1,38 @@
+image: node:22-alpine
+
+stages:
+  - sync
+  - deploy
+
+variables:
+  NODE_ENV: production
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - .npm/
+
+sync_blogger_archive:
+  stage: sync
+  script:
+    - node --version
+    - npm run sync
+  artifacts:
+    paths:
+      - public/
+    expire_in: 1 day
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+deploy_cloudflare_pages:
+  stage: deploy
+  needs:
+    - job: sync_blogger_archive
+      artifacts: true
+  script:
+    - test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN CI/CD variable" && exit 1)
+    - test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID CI/CD variable" && exit 1)
+    - test -n "$CF_PAGES_PROJECT_NAME" || (echo "Missing CF_PAGES_PROJECT_NAME CI/CD variable" && exit 1)
+    - npx --yes wrangler@4 pages deploy public --project-name "$CF_PAGES_PROJECT_NAME" --branch "$CI_COMMIT_BRANCH"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
